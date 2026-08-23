@@ -8,6 +8,14 @@ Because the geometry is frozen, the mutual inductance M is a constant and the fl
 
 The secondary answers to the **slope** of the drive current and to nothing else. That is the whole experiment, and every control is there to make the point visible.
 
+## The series
+
+Three experiments on one bench:
+
+1. [Moving Magnet and Coil](https://ichowhsu.github.io/faradays-first-experiment/) — a permanent magnet driven in and out of a coil. ([source](https://github.com/ichowhsu/faradays-first-experiment))
+2. [Moving Electromagnetic Coil](https://ichowhsu.github.io/faradays-second-experiment/) — the magnet replaced by a second coil carrying a current, still moving. ([source](https://github.com/ichowhsu/faradays-second-experiment))
+3. **Induction by a Changing Current** — both coils clamped, and only the current changes. ← you are here
+
 ## The AC source
 
 A real function generator, with every parameter live:
