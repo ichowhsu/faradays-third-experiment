@@ -1,0 +1,1795 @@
+<meta charset="utf-8">
+<title>Faraday's Third Experiment: Induction by a Changing Current</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --graphite-950:#14161a;
+    --graphite-900:#191c21;
+    --graphite-800:#23262c;
+    --paper-050:#f6f3ec;
+    --panel-100:#ece7db;
+    --copper-500:#c9793f;
+    --copper-400:#dd9a63;
+    --copper-700:#9c5b28;
+    --phosphor-500:#3fd67f;
+    --phosphor-400:#7cf0aa;
+    --ink-900:#1b1c1e;
+    --ink-700:#4a4d52;
+    --mist-050:#f4f5f6;
+    --mist-200:#d7dadd;
+    --mist-400:#9aa0a6;
+    --warn-600:#b4552c;
+    --warn-400:#e08a52;
+
+    --bg: var(--paper-050);
+    --panel: var(--panel-100);
+    --panel-raised:#fffdf8;
+    --text: var(--ink-900);
+    --text-muted: var(--ink-700);
+    --border: rgba(27,28,30,0.13);
+    --border-strong: rgba(27,28,30,0.26);
+    --accent: var(--copper-700);
+    --accent-contrast:#fffaf3;
+    --warn: var(--warn-600);
+    --scope-bg:#0c1210;
+    --scope-grid: rgba(255,255,255,0.11);
+    --scope-grid-mid: rgba(255,255,255,0.2);
+    --trace-v: var(--copper-500);
+    --trace-i: var(--phosphor-500);
+    --trace-p:#4f86d6;
+    --shadow: 0 1px 2px rgba(27,28,30,0.07), 0 10px 26px -16px rgba(27,28,30,0.28);
+
+    --font-display: 'Avenir Next', 'Century Gothic', 'Segoe UI Semibold', system-ui, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: var(--graphite-950);
+      --panel: var(--graphite-900);
+      --panel-raised: var(--graphite-800);
+      --text: var(--mist-050);
+      --text-muted: var(--mist-400);
+      --border: rgba(255,255,255,0.09);
+      --border-strong: rgba(255,255,255,0.18);
+      --accent: var(--copper-400);
+      --accent-contrast:#1b1206;
+      --warn: var(--warn-400);
+      --scope-bg:#070a08;
+      --scope-grid: rgba(255,255,255,0.08);
+      --scope-grid-mid: rgba(255,255,255,0.16);
+      --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 14px 30px -16px rgba(0,0,0,0.65);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--graphite-950);
+    --panel: var(--graphite-900);
+    --panel-raised: var(--graphite-800);
+    --text: var(--mist-050);
+    --text-muted: var(--mist-400);
+    --border: rgba(255,255,255,0.09);
+    --border-strong: rgba(255,255,255,0.18);
+    --accent: var(--copper-400);
+    --accent-contrast:#1b1206;
+    --warn: var(--warn-400);
+    --scope-bg:#070a08;
+    --scope-grid: rgba(255,255,255,0.08);
+    --scope-grid-mid: rgba(255,255,255,0.16);
+    --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 14px 30px -16px rgba(0,0,0,0.65);
+  }
+  :root[data-theme="light"] {
+    --bg: var(--paper-050);
+    --panel: var(--panel-100);
+    --panel-raised:#fffdf8;
+    --text: var(--ink-900);
+    --text-muted: var(--ink-700);
+    --border: rgba(27,28,30,0.13);
+    --border-strong: rgba(27,28,30,0.26);
+    --accent: var(--copper-700);
+    --accent-contrast:#fffaf3;
+    --warn: var(--warn-600);
+    --scope-bg:#0c1210;
+    --scope-grid: rgba(255,255,255,0.11);
+    --scope-grid-mid: rgba(255,255,255,0.2);
+    --shadow: 0 1px 2px rgba(27,28,30,0.07), 0 10px 26px -16px rgba(27,28,30,0.28);
+  }
+
+  html, body { background: var(--bg); }
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .bench {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .nameplate { display: flex; flex-direction: column; gap: 0.5rem; padding-bottom: 0.25rem; }
+  .nameplate-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .nameplate h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.15rem);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .nameplate-sub {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .rack { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.25rem; align-items: start; }
+  .rack-controls { grid-template-columns: 1.35fr 1fr; }
+  @media (max-width: 880px) {
+    .rack, .rack-controls { grid-template-columns: 1fr; }
+  }
+
+  .bay {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.1rem 1.2rem 1.3rem;
+    box-shadow: var(--shadow);
+  }
+  .bay-label {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn-rotate {
+    font-family: var(--font-mono);
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel-raised);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .btn-rotate:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-rotate:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn-rotate.active { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+
+  #apparatusCanvas { width: 100%; height: 440px; display: block; border-radius: 4px; }
+  .apparatus-readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+  .apparatus-readout b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .scope-unit { display: flex; flex-direction: column; gap: 0.75rem; }
+  .scope-channel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+    border: 1px solid var(--border-strong);
+  }
+  .chip-v { color: var(--trace-v); border-color: color-mix(in srgb, var(--trace-v) 50%, transparent); }
+  .chip-i { color: var(--trace-i); border-color: color-mix(in srgb, var(--trace-i) 50%, transparent); }
+  .chip-p { color: var(--trace-p); border-color: color-mix(in srgb, var(--trace-p) 50%, transparent); }
+  .scope-readout {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .scope-screen {
+    width: 100%;
+    height: 104px;
+    display: block;
+    border-radius: 4px;
+    background: var(--scope-bg);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  .control-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.4rem; }
+  @media (max-width: 560px) { .control-groups { grid-template-columns: 1fr; } }
+  fieldset.control-group {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.75rem 0.85rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+  .control-group legend {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    padding: 0 0.3rem;
+  }
+  fieldset.control-group.wide { grid-column: 1 / -1; }
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 0.7rem 1.2rem;
+  }
+  .field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .field-value {
+    font-family: var(--font-mono);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .field.disabled { opacity: 0.42; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-strong);
+    outline-offset: 4px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--panel-raised);
+    box-shadow: 0 0 0 1px var(--border-strong);
+    cursor: pointer;
+    margin-top: -5px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--panel-raised);
+    box-shadow: 0 0 0 1px var(--border-strong);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--border-strong); }
+
+  select {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    background: var(--panel-raised);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .segmented { display: flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+  .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+  .segmented label {
+    flex: 1;
+    text-align: center;
+    padding: 0.42rem 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    background: var(--panel-raised);
+    cursor: pointer;
+    border-left: 1px solid var(--border);
+  }
+  .segmented label:first-of-type { border-left: none; }
+  .segmented input:checked + label { background: var(--accent); color: var(--accent-contrast); }
+  .segmented input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .load-note { font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; margin: 0; }
+  .load-note.warn { color: var(--warn); }
+
+  .transport { display: flex; gap: 0.5rem; }
+  .transport button.btn { white-space: nowrap; font-size: 0.68rem; padding: 0.5rem 0.4rem; }
+  button.btn {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel-raised);
+    color: var(--text);
+    cursor: pointer;
+    flex: 1;
+  }
+  button.btn:hover { border-color: var(--accent); color: var(--accent); }
+  button.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+
+  .ledger-scroll { overflow-x: auto; }
+  table.ledger { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+  table.ledger th, table.ledger td {
+    text-align: left;
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.ledger th { font-weight: 400; color: var(--text-muted); }
+  table.ledger td { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  table.ledger tr.section th {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    font-size: 0.62rem;
+    color: var(--accent);
+    padding-top: 0.7rem;
+  }
+  table.ledger tr:last-child th, table.ledger tr:last-child td { border-bottom: none; }
+
+  .footnote {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 0.9rem;
+  }
+</style>
+
+<div class="bench">
+  <header class="nameplate">
+    <div class="nameplate-eyebrow">Experiment 03 · Electromagnetic Induction</div>
+    <h1>Faraday's Third Experiment: Induction by a Changing Current</h1>
+    <p class="nameplate-sub">Nothing moves. The two air-cored coils of the second experiment are clamped a fixed distance apart, and the primary is fed from a function generator instead of a battery — so the only thing that changes is the current itself. The flux linkage is λ = M·I<sub>p</sub> with M now a constant, which leaves Faraday's law with a single term, ε = −M·dI<sub>p</sub>/dt: the secondary answers to the <em>slope</em> of the drive current and to nothing else. Change the waveform and watch the output change shape rather than size.</p>
+  </header>
+
+  <div class="rack">
+    <section class="bay">
+      <div class="bay-label"><span>Apparatus</span><button class="btn-rotate" id="btnRotate" type="button">Rotate View</button></div>
+      <canvas id="apparatusCanvas"></canvas>
+      <div class="apparatus-readout">
+        <span>separation d — <b id="roGap">0 mm</b></span>
+        <span>primary I<sub>p</sub> — <b id="roIp">0 A</b></span>
+        <span>slope dI<sub>p</sub>/dt — <b id="roDIp">0 A/s</b></span>
+        <span>mutual M — <b id="roM">0 H</b></span>
+        <span>linkage λ — <b id="roLambda">0 Wb</b></span>
+      </div>
+    </section>
+
+    <section class="bay">
+      <div class="bay-label"><span>Oscilloscope</span></div>
+      <div class="scope-unit">
+        <div>
+          <div class="scope-channel-head">
+            <span class="chip chip-p">CH1 · DRIVE CURRENT</span>
+            <span class="scope-readout" id="pReadout">0 A</span>
+          </div>
+          <canvas class="scope-screen" id="scopeP"></canvas>
+        </div>
+        <div>
+          <div class="scope-channel-head">
+            <span class="chip chip-v">CH2 · SECONDARY VOLTAGE</span>
+            <span class="scope-readout" id="vReadout">0 mV</span>
+          </div>
+          <canvas class="scope-screen" id="scopeV"></canvas>
+        </div>
+        <div>
+          <div class="scope-channel-head">
+            <span class="chip chip-i">CH3 · SECONDARY CURRENT</span>
+            <span class="scope-readout" id="iReadout">0 µA</span>
+          </div>
+          <canvas class="scope-screen" id="scopeI"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="rack rack-controls">
+    <section class="bay">
+      <div class="bay-label"><span>Controls</span></div>
+      <div class="control-groups">
+        <fieldset class="control-group wide">
+          <legend>AC source · function generator</legend>
+          <div class="segmented" role="radiogroup" aria-label="Waveform">
+            <input type="radio" name="wave" id="waveSine" value="sine" checked>
+            <label for="waveSine">Sine</label>
+            <input type="radio" name="wave" id="waveTri" value="triangle">
+            <label for="waveTri">Triangle</label>
+            <input type="radio" name="wave" id="waveSquare" value="square">
+            <label for="waveSquare">Square</label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Amplitude I₀ <span class="field-value" id="valAmp">1.5 A</span></span>
+              <input type="range" id="amp" min="0" max="4" step="0.1" value="1.5">
+            </label>
+            <label class="field">
+              <span class="field-label">Frequency f <span class="field-value" id="valFreq">10.0 Hz</span></span>
+              <input type="range" id="freq" min="0.5" max="100" step="0.5" value="10">
+            </label>
+            <label class="field">
+              <span class="field-label">DC offset <span class="field-value" id="valOffset">0.0 A</span></span>
+              <input type="range" id="offset" min="-3" max="3" step="0.1" value="0">
+            </label>
+            <label class="field" id="dutyField">
+              <span class="field-label">Duty cycle <span class="field-value" id="valDuty">50 %</span></span>
+              <input type="range" id="duty" min="5" max="95" step="1" value="50">
+            </label>
+            <label class="field" id="edgeField">
+              <span class="field-label">Edge time <span class="field-value" id="valEdge">1.00 ms</span></span>
+              <input type="range" id="edge" min="0.1" max="10" step="0.1" value="1.0">
+            </label>
+          </div>
+          <p class="load-note" id="powerNote">—</p>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Primary winding</legend>
+          <label class="field">
+            <span class="field-label">Mean diameter <span class="field-value" id="valEmDia">16 mm</span></span>
+            <input type="range" id="emDia" min="4" max="40" step="1" value="16">
+          </label>
+          <label class="field">
+            <span class="field-label">Winding length <span class="field-value" id="valEmLen">30 mm</span></span>
+            <input type="range" id="emLen" min="8" max="60" step="1" value="30">
+          </label>
+          <label class="field">
+            <span class="field-label">Turns <span class="field-value" id="valEmTurns">200</span></span>
+            <input type="range" id="emTurns" min="20" max="800" step="10" value="200">
+          </label>
+        </fieldset>
+
+
+        <fieldset class="control-group">
+          <legend>Pickup coil (secondary)</legend>
+          <label class="field">
+            <span class="field-label">Mean diameter <span class="field-value" id="valCoilDia">30 mm</span></span>
+            <input type="range" id="coilDia" min="15" max="80" step="1" value="30">
+          </label>
+          <label class="field">
+            <span class="field-label">Turns <span class="field-value" id="valTurns">400</span></span>
+            <input type="range" id="turns" min="50" max="1500" step="10" value="400">
+          </label>
+          <label class="field">
+            <span class="field-label">Wire diameter <span class="field-value" id="valWireDia">0.25 mm</span></span>
+            <input type="range" id="wireDia" min="0.10" max="0.60" step="0.01" value="0.25">
+          </label>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Placement</legend>
+          <label class="field">
+            <span class="field-label">Separation d <span class="field-value" id="valGap">3 mm</span></span>
+            <input type="range" id="gap" min="0" max="60" step="1" value="3">
+          </label>
+          <p class="load-note">Neither winding moves. The separation is a fixed property of the bench — set it, and it stays set while the current does all the changing.</p>
+          <div class="transport">
+            <button class="btn primary" id="btnPlay" type="button">Pause</button>
+            <button class="btn" id="btnReset" type="button">Reset trace</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group" style="grid-column: 1 / -1;">
+          <legend>Oscilloscope load</legend>
+          <div class="segmented" role="radiogroup" aria-label="Oscilloscope input impedance">
+            <input type="radio" name="load" id="loadScope" value="scope" checked>
+            <label for="loadScope">1 MΩ scope</label>
+            <input type="radio" name="load" id="loadProbe" value="probe">
+            <label for="loadProbe">50 Ω probe</label>
+            <input type="radio" name="load" id="loadShort" value="short">
+            <label for="loadShort">Short circuit</label>
+          </div>
+          <p class="load-note" id="loadNote">High input impedance: the scope reads the induced EMF almost directly, but draws negligible current.</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="bay">
+      <div class="bay-label"><span>Computed quantities</span></div>
+      <div class="ledger-scroll">
+        <table class="ledger">
+          <tbody>
+            <tr class="section"><th colspan="2">Primary winding &amp; drive</th></tr>
+            <tr><th>Peak magnetic moment, m</th><td id="ledgerMoment">—</td></tr>
+            <tr><th>Primary wire diameter</th><td id="ledgerWp">—</td></tr>
+            <tr><th>Primary resistance, R<sub>p</sub></th><td id="ledgerRp">—</td></tr>
+            <tr><th>Primary inductance, L<sub>p</sub></th><td id="ledgerLp">—</td></tr>
+            <tr><th>RMS drive current</th><td id="ledgerIrms">—</td></tr>
+            <tr><th>Peak slope, (dI<sub>p</sub>/dt)<sub>max</sub></th><td id="ledgerSlew">—</td></tr>
+            <tr><th>Supply voltage / power</th><td id="ledgerPp">—</td></tr>
+            <tr class="section"><th colspan="2">Coupling across the gap</th></tr>
+            <tr><th>Mutual inductance, M</th><td id="ledgerM">—</td></tr>
+            <tr><th>Coupling coefficient, k</th><td id="ledgerK">—</td></tr>
+            <tr><th>Peak flux linkage, λ = M·I<sub>p</sub></th><td id="ledgerLambda">—</td></tr>
+            <tr><th>Predicted peak EMF, M·(dI/dt)<sub>max</sub></th><td id="ledgerEmfPred">—</td></tr>
+            <tr class="section"><th colspan="2">Pickup coil &amp; output</th></tr>
+            <tr><th>Coil resistance, R</th><td id="ledgerR">—</td></tr>
+            <tr><th>Coil inductance, L</th><td id="ledgerL">—</td></tr>
+            <tr><th>RL time constant, τ</th><td id="ledgerTau">—</td></tr>
+            <tr><th>Circuit corner frequency</th><td id="ledgerFc">—</td></tr>
+            <tr><th>Measured peak EMF</th><td id="ledgerEmf">—</td></tr>
+            <tr><th>Peak voltage, V</th><td id="ledgerVpk">—</td></tr>
+            <tr><th>Peak current, I</th><td id="ledgerIpk">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <p class="footnote">Model: both windings are bare air-cored solenoids — the primary of N<sub>p</sub> turns fed by the generator, the pickup of N turns feeding the scope — with no core, no iron and no moving part anywhere in the apparatus. They stand coaxially end to end, separated by a fixed gap d measured between their facing end faces, so the whole effect is the stray field reaching across that gap. Their coupling is the <em>exact</em> mutual inductance of coaxial circular filaments, M = µ₀√(ab)[(2⁄k − k)K(k) − (2⁄k)E(k)] with k² = 4ab⁄((a+b)² + z²), evaluated with complete elliptic integrals by the arithmetic–geometric mean and summed over both windings' turn distributions. Because nothing moves, M is a constant and the flux linkage λ = M·I<sub>p</sub> varies only through the current, so Faraday's law reduces to the transformer term alone: ε = −dλ⁄dt = −M·dI<sub>p</sub>⁄dt. That is the whole of this experiment — the output follows the <em>slope</em> of CH1, not its value. A sine drive gives a cosine EMF (quarter-cycle shifted, rising with f); a triangle drive gives a square EMF, since its slope is piecewise constant; a square drive gives a pair of narrow spikes, one per edge, whose height is set by how fast the edge is allowed to be. The DC offset moves CH1 bodily up or down and changes nothing at all downstream, because a constant adds nothing to a derivative — which is exactly why a battery, however large, induces nothing. The source is a true function generator: each waveform returns its current and its analytic derivative, the square built as a trapezoid of finite edge time and adjustable duty so its slope stays finite and physical. The primary is treated as an ideal current source; its resistance and inductance come from copper resistivity (1.68×10⁻⁸ Ω·m) and the single-layer winding geometry, and the quoted supply voltage is the peak of I<sub>p</sub>R<sub>p</sub> + L<sub>p</sub>·dI<sub>p</sub>⁄dt — the reason fast edges are expensive. Pickup-coil resistance comes from the same, its self-inductance from the solenoid approximation, and the output current is the exact solution of the driven RL circuit against the selected load; above the circuit's corner frequency the coil's own inductance begins to limit that current. Back-reaction of the secondary current on the primary is neglected. The apparatus is real 3D geometry — both windings, the generator case and the meter are genuine meshes — rendered with a perspective camera, per-triangle depth sorting and Lambertian shading, so occlusion is correct from any angle; toggle "Rotate View" to look around. Axial distances are drawn at the coils' own scale, so the gap you see is the gap in the physics. An arrow along the primary's axis and the N/S labels at its ends show the field direction, so the poles visibly swap twice per cycle. All numeric outputs are computed at true physical scale.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const MU0 = 4 * Math.PI * 1e-7;
+  const RHO_CU = 1.68e-8;
+  const LOADS = { scope: 1e6, probe: 50, short: 0.1 };
+  const LOAD_NOTES = {
+    scope: "High input impedance: the scope reads the induced EMF almost directly, but draws negligible current.",
+    probe: "Moderate load: both voltage and current are visible, with voltage reduced by the divider between coil and probe resistance.",
+    short: "Near short circuit: current is maximized and set almost entirely by coil resistance, while terminal voltage collapses toward zero.",
+  };
+
+  const el = (id) => document.getElementById(id);
+  const state = {
+    emDia: 16, emLen: 30, emTurns: 200,
+    wave: "sine", amp: 1.5, freq: 10, offset: 0, duty: 50, edge: 1.0,
+    coilDia: 30, turns: 400, wireDia: 0.25,
+    gap: 3, load: "scope",
+    running: true,
+  };
+
+  const WAVE_NAMES = { sine: "Sine", triangle: "Triangle", square: "Square" };
+
+  // ---- the AC source ------------------------------------------------------
+  // A function generator, not a battery: peak amplitude, frequency, DC offset,
+  // and — for the square — a duty cycle and a finite edge time. Every branch
+  // returns the current *and its exact derivative*, because with the coils
+  // clamped it is dI/dt alone that the secondary ever sees.
+  function edgeSeconds(T) {
+    const D = state.duty / 100;
+    const tHigh = D * T, tLow = T - tHigh;
+    return Math.max(1e-7, Math.min(state.edge / 1000, 0.45 * Math.min(tHigh, tLow)));
+  }
+
+  function source(t) {
+    const A = state.amp, f = state.freq, off = state.offset;
+    if (state.wave === "sine") {
+      const w = 2 * Math.PI * f;
+      return { I: off + A * Math.sin(w * t), dI: A * w * Math.cos(w * t) };
+    }
+    const T = 1 / f;
+    const tau = t - Math.floor(t / T) * T;
+    if (state.wave === "triangle") {
+      const u = tau / T, slope = 4 * A * f;
+      if (u < 0.25) return { I: off + A * 4 * u, dI: slope };
+      if (u < 0.75) return { I: off + A * (2 - 4 * u), dI: -slope };
+      return { I: off + A * (4 * u - 4), dI: slope };
+    }
+    // square: a trapezoid, so the edges have a real (finite) slope
+    const te = edgeSeconds(T);
+    const tHigh = (state.duty / 100) * T;
+    if (tau < te) return { I: off - A + (2 * A * tau) / te, dI: (2 * A) / te };
+    if (tau < tHigh) return { I: off + A, dI: 0 };
+    if (tau < tHigh + te) return { I: off + A - (2 * A * (tau - tHigh)) / te, dI: -(2 * A) / te };
+    return { I: off - A, dI: 0 };
+  }
+
+  // the steepest slope the drive ever reaches — the quantity the output peak
+  // is proportional to
+  function peakSlew() {
+    if (state.wave === "sine") return state.amp * 2 * Math.PI * state.freq;
+    if (state.wave === "triangle") return 4 * state.amp * state.freq;
+    return (2 * state.amp) / edgeSeconds(1 / state.freq);
+  }
+
+  // Times worth sampling exactly. The peak demand on the generator is not at
+  // the middle of an edge but at its *end*, where the winding is already at
+  // full current and still slewing, so R·I and L·dI/dt add rather than trade
+  // off. A uniform sweep can step straight over that instant.
+  const NUDGE = 1 - 1e-9;
+  function criticalTimes(T) {
+    if (state.wave === "sine") return [0.25 * T, 0.75 * T];
+    if (state.wave === "triangle") return [0.25 * T * NUDGE, 0.75 * T * NUDGE, 0.25 * T, 0.75 * T];
+    const te = edgeSeconds(T), tHigh = (state.duty / 100) * T;
+    return [
+      0, te * NUDGE, te / 2, (te + tHigh) / 2,
+      tHigh, (tHigh + te) * NUDGE, tHigh + te / 2, (tHigh + te + T) / 2,
+    ];
+  }
+
+  // ---- complete elliptic integrals K(m), E(m) by the arithmetic-geometric
+  // mean. m is the parameter (m = k^2). Converges quadratically, so a
+  // handful of iterations reaches double precision.
+  function ellipKE(m) {
+    let a = 1;
+    let b = Math.sqrt(Math.max(0, 1 - m));
+    let c = Math.sqrt(Math.max(0, m));
+    let sum = 0.5 * c * c;
+    for (let n = 1; n < 16; n++) {
+      const an = (a + b) / 2;
+      const bn = Math.sqrt(a * b);
+      c = (a - b) / 2;
+      a = an; b = bn;
+      sum += Math.pow(2, n - 1) * c * c;
+      if (Math.abs(c) < 1e-15) break;
+    }
+    const K = Math.PI / (2 * a);
+    return { K, E: K * (1 - sum) };
+  }
+
+  // Mutual inductance of two coaxial circular filaments of radii a and b,
+  // separated axially by z (Maxwell's formula).
+  function mutualLoop(a, b, z) {
+    let m = (4 * a * b) / ((a + b) * (a + b) + z * z);
+    if (m > 0.9999999) m = 0.9999999;
+    const k = Math.sqrt(m);
+    const ke = ellipKE(m);
+    return MU0 * Math.sqrt(a * b) * ((2 / k - k) * ke.K - (2 / k) * ke.E);
+  }
+
+  // ---- mutual-inductance table -------------------------------------------
+  // M depends only on geometry, so it is tabulated once per geometry change
+  // over half the axis (M is even in the centre-to-centre separation) and
+  // interpolated during the simulation.
+  const MTAB_N = 501;
+  const MTAB_MAX = 0.26;                      // metres, centre-to-centre
+  const MTAB_STEP = MTAB_MAX / (MTAB_N - 1);
+  const PRIMARY_BINS = 9;
+  const SECONDARY_BINS = 13;
+  const mTab = new Float64Array(MTAB_N);
+  const dTab = new Float64Array(MTAB_N);
+  let geomKey = "";
+
+  function buildMutualTable(d) {
+    const wp = d.Np / PRIMARY_BINS;
+    const ws = d.N / SECONDARY_BINS;
+    const up = [], us = [];
+    for (let i = 0; i < PRIMARY_BINS; i++) {
+      up.push(-d.Lp / 2 + (i + 0.5) * (d.Lp / PRIMARY_BINS));
+    }
+    for (let j = 0; j < SECONDARY_BINS; j++) {
+      us.push(-d.coilLen / 2 + (j + 0.5) * (d.coilLen / SECONDARY_BINS));
+    }
+    const ww = wp * ws;
+    for (let i = 0; i < MTAB_N; i++) {
+      const z = i * MTAB_STEP;
+      let sum = 0;
+      for (let p = 0; p < PRIMARY_BINS; p++) {
+        for (let s = 0; s < SECONDARY_BINS; s++) {
+          sum += mutualLoop(d.ap, d.a, z + up[p] - us[s]);
+        }
+      }
+      mTab[i] = sum * ww;
+    }
+    dTab[0] = 0; // even function: zero slope at coincident centres
+    for (let i = 1; i < MTAB_N - 1; i++) {
+      dTab[i] = (mTab[i + 1] - mTab[i - 1]) / (2 * MTAB_STEP);
+    }
+    dTab[MTAB_N - 1] = (mTab[MTAB_N - 1] - mTab[MTAB_N - 2]) / MTAB_STEP;
+  }
+
+  function tabLookup(tab, ax) {
+    const t = ax / MTAB_STEP;
+    if (t >= MTAB_N - 1) return tab[MTAB_N - 1];
+    const i = t | 0;
+    const fr = t - i;
+    return tab[i] * (1 - fr) + tab[i + 1] * fr;
+  }
+  function mutualAt(x) { return tabLookup(mTab, Math.abs(x)); }
+  function mutualSlopeAt(x) {
+    const s = x < 0 ? -1 : 1;
+    return s * tabLookup(dTab, Math.abs(x));
+  }
+
+  // ---- geometry of the bench ----------------------------------------------
+  // x is the centre-to-centre separation of the two windings, fixed for the
+  // whole run. The gap d that the user sets is measured between their facing
+  // end faces — both coils are bare windings with nothing projecting past
+  // them — so x = coilLen/2 + Lp/2 + d.
+  function xOffset() { return derived.coilLen / 2 + derived.Lp / 2; }
+  function gapToX(d) { return xOffset() + d; }
+  function xToGap(x) { return x - xOffset(); }
+  function gapM() { return state.gap / 1000; }
+  function sepX() { return gapToX(gapM()); }
+
+  // ---- derived quantities -------------------------------------------------
+  let derived = null;
+
+  function recompute() {
+    // electromagnet (primary): single-layer solenoid, turns laid side by side,
+    // so the wire diameter follows from length and turn count.
+    const Dp = state.emDia / 1000, ap = Dp / 2;
+    const Lp = state.emLen / 1000;
+    const Np = state.emTurns;
+    const dwp = Lp / Np;
+    const wireLenP = Np * Math.PI * Dp;
+    const Rp = (RHO_CU * wireLenP) / (Math.PI * (dwp / 2) ** 2);
+    const Lprim = (MU0 * Np * Np * Math.PI * ap * ap) / (Lp + 0.9 * ap);
+
+    // pickup coil (secondary)
+    const Dc = state.coilDia / 1000, a = Dc / 2;
+    const N = state.turns;
+    const dw = state.wireDia / 1000;
+    const coilLen = dw * Math.sqrt(N);
+    const wireLen = N * Math.PI * Dc;
+    const Rcoil = (RHO_CU * wireLen) / (Math.PI * (dw / 2) ** 2);
+    const Lcoil = (MU0 * N * N * Math.PI * a * a) / (coilLen + 0.9 * a);
+    const Rload = LOADS[state.load];
+
+    derived = {
+      Dp, ap, Lp, Np, dwp, Rp, Lprim,
+      Dc, a, N, dw, coilLen, wireLen, Rcoil, Lcoil, Rload,
+      vScale: VISUAL_COIL_R / a,
+    };
+
+    const key = [state.emDia, state.emLen, state.emTurns, state.coilDia, state.turns, state.wireDia].join("|");
+    if (key !== geomKey) {
+      geomKey = key;
+      buildMutualTable(derived);
+    }
+
+    derived.Rtot = Rcoil + Rload;
+    derived.M = mutualAt(sepX());
+    derived.kCouple = derived.M / Math.sqrt(Lprim * Lcoil);
+    derived.Ipk = state.amp + Math.abs(state.offset);
+    derived.slew = peakSlew();
+    derived.emfPred = derived.M * derived.slew;
+    derived.fc = derived.Rtot / (2 * Math.PI * Lcoil);
+
+    // one period of the drive, sampled: the rms current that does the heating,
+    // and the peak terminal voltage the generator has to produce against the
+    // primary's own resistance and inductance. Uniform samples miss a narrow
+    // edge, so the critical instants are evaluated explicitly as well.
+    const Tdrive = 1 / state.freq;
+    const NS = 2048;
+    let sum2 = 0, vMax = 0;
+    for (let i = 0; i < NS; i++) {
+      const sm = source((i + 0.5) * (Tdrive / NS));
+      sum2 += sm.I * sm.I;
+      vMax = Math.max(vMax, Math.abs(sm.I * Rp + Lprim * sm.dI));
+    }
+    criticalTimes(Tdrive).forEach((tc) => {
+      const sm = source(tc);
+      vMax = Math.max(vMax, Math.abs(sm.I * Rp + Lprim * sm.dI));
+    });
+    derived.Irms = Math.sqrt(sum2 / NS);
+    derived.Vdrive = vMax;
+    derived.Pp = derived.Irms * derived.Irms * Rp;
+
+    // the integrator's step follows the fastest thing in the drive, and the
+    // RL decay over that step is constant between edits, so it is taken once
+    // here rather than once per substep
+    DT = chooseDt();
+    const tauRL = Lcoil / derived.Rtot;
+    derived.rlDecay = tauRL > 1e-12 ? Math.exp(-DT / tauRL) : 0;
+    derived.trackDecay = Math.exp(-DT / 1.2);
+    sampleEvery = Math.max(1, Math.round(windowSeconds() / (DT * 1400)));
+
+    updateLedger();
+    buildMeshes();
+  }
+
+  function siPrefix(value) {
+    if (value === 0 || !isFinite(value)) return { mant: 0, prefix: "" };
+    const sign = value < 0 ? -1 : 1;
+    const av = Math.abs(value);
+    let exp = Math.floor(Math.log10(av) / 3) * 3;
+    exp = Math.max(-12, Math.min(9, exp));
+    const map = { "-12": "p", "-9": "n", "-6": "µ", "-3": "m", "0": "", "3": "k", "6": "M", "9": "G" };
+    return { mant: sign * (av / Math.pow(10, exp)), prefix: map[String(exp)] };
+  }
+  function fmt(value, unit, digits) {
+    digits = digits || 3;
+    const { mant, prefix } = siPrefix(value);
+    let s = mant.toPrecision(digits);
+    if (s.indexOf(".") !== -1) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return `${s} ${prefix}${unit}`;
+  }
+
+  function updateLedger() {
+    const d = derived;
+    const moment = d.Np * d.Ipk * Math.PI * d.ap * d.ap;
+    el("ledgerMoment").textContent = fmt(moment, "A·m²");
+    el("ledgerWp").textContent = fmt(d.dwp, "m");
+    el("ledgerRp").textContent = fmt(d.Rp, "Ω");
+    el("ledgerLp").textContent = fmt(d.Lprim, "H");
+    el("ledgerIrms").textContent = fmt(d.Irms, "A");
+    el("ledgerSlew").textContent = fmt(d.slew, "A/s");
+    el("ledgerPp").textContent = `${fmt(d.Vdrive, "V")} / ${fmt(d.Pp, "W")}`;
+    el("ledgerM").textContent = `${fmt(d.M, "H")}  (d = ${state.gap} mm)`;
+    el("ledgerK").textContent = d.kCouple.toFixed(4);
+    el("ledgerLambda").textContent = fmt(d.M * d.Ipk, "Wb");
+    el("ledgerEmfPred").textContent = fmt(d.emfPred, "V");
+    el("ledgerR").textContent = fmt(d.Rcoil, "Ω");
+    el("ledgerL").textContent = fmt(d.Lcoil, "H");
+    el("ledgerTau").textContent = fmt(d.Lcoil / d.Rtot, "s");
+    el("ledgerFc").textContent = fmt(d.fc, "Hz");
+
+    const note = el("powerNote");
+    const shape = WAVE_NAMES[state.wave].toLowerCase();
+    const bias = state.offset === 0
+      ? ""
+      : ` Biased ${state.offset > 0 ? "+" : "−"}${Math.abs(state.offset).toFixed(1)} A — which shifts CH1 and changes nothing downstream.`;
+    const cost = ` The generator must swing ${fmt(d.Vdrive, "V")} to force this through R<sub>p</sub> = ${fmt(d.Rp, "Ω")} and L<sub>p</sub> = ${fmt(d.Lprim, "H")}, dissipating ${fmt(d.Pp, "W")}.`;
+    const fast = state.wave === "square"
+      ? ` Steeper edges cost voltage, not power: L<sub>p</sub>·dI/dt alone asks ${fmt(d.Lprim * d.slew, "V")}.`
+      : "";
+    note.innerHTML = `${WAVE_NAMES[state.wave]} drive: ±${state.amp.toFixed(1)} A at ${state.freq.toFixed(1)} Hz, slope up to ${fmt(d.slew, "A/s")}.` + bias + cost + fast +
+      (d.Pp > 50 ? " That is far beyond what this wire could shed as heat." : "");
+    note.classList.toggle("warn", d.Pp > 50);
+  }
+
+  // ---- simulation state ----
+  let simTime = 0;
+  let current = 0;
+  let peakEmfTracker = 1e-9, peakVTracker = 1e-9, peakITracker = 1e-12;
+  let vBuffer = [], iBuffer = [], pBuffer = [];
+  let DT = 5e-4;
+  const MAX_STEPS = 6000;
+  let sampleEvery = 1, sampleCount = 0;
+  let holdV = 0, holdI = 0, holdP = 0, holdT = 0;
+  let accumulator = 0;
+  let lastTs = null;
+
+  // The step has to resolve the fastest feature of the drive: a fraction of a
+  // period always, and a fraction of an edge when the square is selected.
+  function chooseDt() {
+    const T = 1 / state.freq;
+    let dt = Math.min(5e-4, T / 400);
+    if (state.wave === "square") dt = Math.min(dt, edgeSeconds(T) / 14);
+    return Math.max(4e-6, dt);
+  }
+
+  function physicsSubstep() {
+    const s = source(simTime);
+    const M = derived.M;
+
+    // Faraday's law on λ = M·Ip with M constant — the motional term of the
+    // second experiment is identically zero here, leaving the transformer
+    // term alone:  ε = −dλ/dt = −M·(dIp/dt)
+    const emf = -M * s.dI;
+
+    const iSS = emf / derived.Rtot;
+    current = current * derived.rlDecay + iSS * (1 - derived.rlDecay);
+    const vOut = current * derived.Rload;
+
+    simTime += DT;
+    const kd = derived.trackDecay;
+    peakEmfTracker = Math.max(peakEmfTracker * kd, Math.abs(emf));
+    peakVTracker = Math.max(peakVTracker * kd, Math.abs(vOut));
+    peakITracker = Math.max(peakITracker * kd, Math.abs(current));
+
+    return { t: simTime, x: sepX(), Ip: s.I, dIp: s.dI, M, lambda: M * s.I, emf, vOut, i: current };
+  }
+
+  function windowSeconds() {
+    return Math.min(8, Math.max(0.03, 3 / state.freq));
+  }
+
+  // The integrator can run far faster than the trace needs, but simply
+  // dropping samples would swallow a square wave's spikes whole. Each
+  // decimation window therefore keeps its most extreme value per channel, so
+  // a spike narrower than a pixel still reaches the screen at full height.
+  function accumulateSample(s) {
+    if (Math.abs(s.vOut) > Math.abs(holdV)) holdV = s.vOut;
+    if (Math.abs(s.i) > Math.abs(holdI)) holdI = s.i;
+    if (Math.abs(s.Ip) > Math.abs(holdP)) holdP = s.Ip;
+    holdT = s.t;
+    if (++sampleCount < sampleEvery) return;
+    sampleCount = 0;
+    pushSample();
+  }
+
+  function pushSample() {
+    vBuffer.push([holdT, holdV]);
+    iBuffer.push([holdT, holdI]);
+    pBuffer.push([holdT, holdP]);
+    holdV = 0; holdI = 0; holdP = 0;
+    const cutoff = holdT - windowSeconds() - 0.25;
+    if (vBuffer.length > 64 && vBuffer[0][0] < cutoff) {
+      let idx = 0;
+      while (idx < vBuffer.length && vBuffer[idx][0] < cutoff) idx++;
+      vBuffer.splice(0, idx);
+      iBuffer.splice(0, idx);
+      pBuffer.splice(0, idx);
+    }
+  }
+
+  let lastSample = { x: 0, Ip: 0, dIp: 0, M: 0, lambda: 0, emf: 0, vOut: 0, i: 0, t: 0 };
+
+  function tick(ts) {
+    requestAnimationFrame(tick);
+    if (lastTs === null) lastTs = ts;
+    let frameDt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (frameDt > 0.1) frameDt = 0.1;
+
+    if (state.running) {
+      accumulator += frameDt;
+      let steps = 0;
+      while (accumulator >= DT && steps < MAX_STEPS) {
+        lastSample = physicsSubstep();
+        accumulateSample(lastSample);
+        accumulator -= DT;
+        steps++;
+      }
+      // a very fine step can outrun the frame; let the clock slip rather than
+      // pile up an unbounded backlog
+      if (steps >= MAX_STEPS) accumulator = 0;
+    }
+
+    renderApparatus(lastSample);
+    renderScope(scopePCtx, scopePCanvas, pBuffer, "trace-p", "A");
+    renderScope(scopeVCtx, scopeVCanvas, vBuffer, "trace-v", "V");
+    renderScope(scopeICtx, scopeICanvas, iBuffer, "trace-i", "A");
+    renderReadouts(lastSample);
+  }
+
+  function renderReadouts(s) {
+    el("roGap").textContent = fmt(xToGap(s.x), "m", 3);
+    el("roIp").textContent = fmt(s.Ip, "A", 3);
+    el("roDIp").textContent = fmt(s.dIp, "A/s", 3);
+    el("roM").textContent = fmt(s.M, "H", 3);
+    el("roLambda").textContent = fmt(s.lambda, "Wb", 3);
+    el("pReadout").textContent = fmt(s.Ip, "A", 3);
+    el("vReadout").textContent = fmt(s.vOut, "V", 3);
+    el("iReadout").textContent = fmt(s.i, "A", 3);
+    el("ledgerEmf").textContent = fmt(peakEmfTracker, "V");
+    el("ledgerVpk").textContent = fmt(peakVTracker, "V");
+    el("ledgerIpk").textContent = fmt(peakITracker, "A");
+  }
+
+  // ---- canvas setup ----
+  const apparatusCanvas = el("apparatusCanvas");
+  const apparatusCtx = apparatusCanvas.getContext("2d");
+  const scopePCanvas = el("scopeP");
+  const scopePCtx = scopePCanvas.getContext("2d");
+  const scopeVCanvas = el("scopeV");
+  const scopeVCtx = scopeVCanvas.getContext("2d");
+  const scopeICanvas = el("scopeI");
+  const scopeICtx = scopeICanvas.getContext("2d");
+
+  function fitCanvas(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    return { w: canvas.width, h: canvas.height, dpr };
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  // ---- 3D scene ----------------------------------------------------------
+  // Both windings, the generator case and the meter are real meshes,
+  // axis-aligned along world X (the common coil axis). Depth is resolved
+  // per-triangle (painter's algorithm) so occlusion between the two windings
+  // is correct from any angle. Axial distances are drawn at the same scale as
+  // the coils, so the gap on screen is the gap in the physics; a whole-scene
+  // zoom keeps a wide separation inside the frame. Nothing here translates —
+  // the only motion on screen is the field arrow, the glow and the needle,
+  // all of them following the current.
+
+  const VISUAL_COIL_R = 1.0;
+  const VISUAL_WIRE_R = 0.03;
+  const SCENE_H_CSS = 400;
+  const COIL_SIDES = 7;
+  // A short winding shows few turns, and each one has to look round on its
+  // own; a long one hides its facets in the pile. Trading samples against
+  // turns keeps both smooth at roughly constant triangle count.
+  const samplesFor = (turns, budget, lo, hi) =>
+    Math.max(lo, Math.min(hi, Math.round(budget / Math.max(1, turns))));
+  // both windings are drawn at the pickup coil's own scale, so a visible turn
+  // stands for however many real turns the winding actually packs into that
+  // length; the axial extents themselves are true to the physics
+  let coilVisLen = 0.4;
+  const LIGHT_DIR = normalize3(0.45, 0.82, -0.36);
+  const COLOR_COPPER = [201, 121, 63];
+  const COLOR_COPPER_EM = [216, 138, 78];
+  const COLOR_METER_CASE = [198, 202, 208];
+  const COLOR_METER_FACE = [248, 244, 230];
+  const COLOR_SUPPLY_CASE = [86, 90, 98];
+  const COLOR_SUPPLY_FACE = [232, 228, 218];
+
+  // meter: a round cased dial hanging below the pickup coil like a wall clock
+  const CLOCK_R = 0.58;
+  const CLOCK_DEPTH = 0.30;
+  const CLOCK_GAP = 0.5;
+  // hung below and off to the far side of the coil, clear of the gap between
+  // the two windings — that is where the gap dimension is called out
+  const CLOCK_CENTER = { x: -1.15, y: -VISUAL_COIL_R - CLOCK_GAP - CLOCK_R, z: 0 };
+  const CLOCK_FACE_Z = CLOCK_CENTER.z - CLOCK_DEPTH / 2;
+  const CLOCK_BACK_Z = CLOCK_CENTER.z + CLOCK_DEPTH / 2;
+  const CLOCK_FACE_R = CLOCK_R * 0.84;
+
+  const COIL_TERM_A = { x: -0.11, y: -VISUAL_COIL_R - VISUAL_WIRE_R * 1.5, z: 0 };
+  const COIL_TERM_B = { x: 0.11, y: -VISUAL_COIL_R - VISUAL_WIRE_R * 1.5, z: 0 };
+  const METER_MOUNT_Y = CLOCK_CENTER.y + CLOCK_R;
+  const METER_TERM_A = { x: CLOCK_CENTER.x - 0.16, y: CLOCK_CENTER.y + CLOCK_R * 0.82, z: CLOCK_FACE_Z };
+  const METER_TERM_B = { x: CLOCK_CENTER.x + 0.16, y: CLOCK_CENTER.y + CLOCK_R * 0.82, z: CLOCK_FACE_Z };
+
+  // generator: a cased bench source standing over the primary, feeding it
+  // through two slack leads. Its front panel carries a small rolling display
+  // of the waveform it is producing.
+  const SUPPLY_HALF_W = 0.80, SUPPLY_Y0 = 1.72, SUPPLY_Y1 = 2.34, SUPPLY_HALF_D = 0.24;
+  const PANEL_DISP_W = 1.14, PANEL_DISP_H = 0.22;
+
+  function normalize3(x, y, z) {
+    const l = Math.hypot(x, y, z) || 1;
+    return { x: x / l, y: y / l, z: z / l };
+  }
+
+  function makeTri(p0, p1, p2, color) {
+    let nx = p0.nx + p1.nx + p2.nx, ny = p0.ny + p1.ny + p2.ny, nz = p0.nz + p1.nz + p2.nz;
+    const nl = Math.hypot(nx, ny, nz) || 1e-9;
+    nx /= nl; ny /= nl; nz /= nl;
+    return {
+      p0, p1, p2, nx, ny, nz,
+      cx: (p0.x + p1.x + p2.x) / 3, cy: (p0.y + p1.y + p2.y) / 3, cz: (p0.z + p1.z + p2.z) / 3,
+      color,
+    };
+  }
+  function addQuad(list, a, b, c, d, color) {
+    list.push(makeTri(a, b, c, color));
+    list.push(makeTri(a, c, d, color));
+  }
+
+  function buildBoxMesh(x0, x1, y0, y1, z0, z1, color, faceColor) {
+    const V = (x, y, z) => ({ x, y, z });
+    const c = {
+      "000": V(x0, y0, z0), "100": V(x1, y0, z0), "110": V(x1, y1, z0), "010": V(x0, y1, z0),
+      "001": V(x0, y0, z1), "101": V(x1, y0, z1), "111": V(x1, y1, z1), "011": V(x0, y1, z1),
+    };
+    const tris = [];
+    function face(p0, p1, p2, p3, nx, ny, nz, col) {
+      const withN = (p) => ({ x: p.x, y: p.y, z: p.z, nx, ny, nz });
+      tris.push(makeTri(withN(p0), withN(p1), withN(p2), col));
+      tris.push(makeTri(withN(p0), withN(p2), withN(p3), col));
+    }
+    face(c["000"], c["100"], c["110"], c["010"], 0, 0, -1, faceColor);
+    face(c["101"], c["001"], c["011"], c["111"], 0, 0, 1, color);
+    face(c["010"], c["110"], c["111"], c["011"], 0, 1, 0, color);
+    face(c["001"], c["101"], c["100"], c["000"], 0, -1, 0, color);
+    face(c["001"], c["000"], c["010"], c["011"], -1, 0, 0, color);
+    face(c["100"], c["101"], c["111"], c["110"], 1, 0, 0, color);
+    return tris;
+  }
+
+  function buildClockMesh() {
+    const tris = [];
+    const sides = 44;
+    const cx = CLOCK_CENTER.x, cy = CLOCK_CENTER.y;
+    const frontZ = CLOCK_FACE_Z, backZ = CLOCK_BACK_Z;
+    const outerFront = [], outerBack = [], faceRing = [];
+    for (let s = 0; s < sides; s++) {
+      const ang = (s / sides) * Math.PI * 2;
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      outerFront.push({ x: cx + ca * CLOCK_R, y: cy + sa * CLOCK_R, z: frontZ, nx: ca, ny: sa, nz: 0 });
+      outerBack.push({ x: cx + ca * CLOCK_R, y: cy + sa * CLOCK_R, z: backZ, nx: ca, ny: sa, nz: 0 });
+      faceRing.push({ x: cx + ca * CLOCK_FACE_R, y: cy + sa * CLOCK_FACE_R, z: frontZ, nx: 0, ny: 0, nz: -1 });
+    }
+    for (let s = 0; s < sides; s++) {
+      const s2 = (s + 1) % sides;
+      addQuad(tris, outerBack[s], outerBack[s2], outerFront[s2], outerFront[s], COLOR_METER_CASE);
+    }
+    for (let s = 0; s < sides; s++) {
+      const s2 = (s + 1) % sides;
+      const of = { x: outerFront[s].x, y: outerFront[s].y, z: frontZ, nx: 0, ny: 0, nz: -1 };
+      const of2 = { x: outerFront[s2].x, y: outerFront[s2].y, z: frontZ, nx: 0, ny: 0, nz: -1 };
+      addQuad(tris, of, of2, faceRing[s2], faceRing[s], COLOR_METER_CASE);
+    }
+    const faceCenter = { x: cx, y: cy, z: frontZ, nx: 0, ny: 0, nz: -1 };
+    for (let s = 0; s < sides; s++) {
+      const s2 = (s + 1) % sides;
+      tris.push(makeTri(faceCenter, faceRing[s], faceRing[s2], COLOR_METER_FACE));
+    }
+    const backCenter = { x: cx, y: cy, z: backZ, nx: 0, ny: 0, nz: 1 };
+    for (let s = 0; s < sides; s++) {
+      const s2 = (s + 1) % sides;
+      tris.push(makeTri(backCenter, outerBack[s2], outerBack[s], COLOR_METER_CASE));
+    }
+    return tris;
+  }
+
+  // A tube swept along a helix: used for both windings.
+  function buildHelixMesh(R, len, turns, wireR, sides, samplesPerTurn, color) {
+    const total = Math.max(4, Math.round(turns * samplesPerTurn) + 1);
+    const totalAngle = turns * Math.PI * 2;
+    const dt = 1 / (total - 1);
+    const at = (t) => {
+      const th = t * totalAngle;
+      return { x: -len / 2 + t * len, y: R * Math.cos(th), z: R * Math.sin(th) };
+    };
+    const rings = [];
+    for (let i = 0; i < total; i++) {
+      const t = i * dt;
+      const p = at(t);
+      const prev = at(t - dt), next = at(t + dt);
+      let tx = next.x - prev.x, ty = next.y - prev.y, tz = next.z - prev.z;
+      const tl = Math.hypot(tx, ty, tz) || 1;
+      tx /= tl; ty /= tl; tz /= tl;
+      let refx = 0, refy = 1, refz = 0;
+      if (Math.abs(ty) > 0.9) { refx = 1; refy = 0; refz = 0; }
+      let nx = refy * tz - refz * ty, ny = refz * tx - refx * tz, nz = refx * ty - refy * tx;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      const bx = ty * nz - tz * ny, by = tz * nx - tx * nz, bz = tx * ny - ty * nx;
+      const ring = [];
+      for (let s = 0; s < sides; s++) {
+        const ang = (s / sides) * Math.PI * 2;
+        const cA = Math.cos(ang), sA = Math.sin(ang);
+        const rnx = nx * cA + bx * sA, rny = ny * cA + by * sA, rnz = nz * cA + bz * sA;
+        ring.push({
+          x: p.x + rnx * wireR, y: p.y + rny * wireR, z: p.z + rnz * wireR,
+          nx: rnx, ny: rny, nz: rnz,
+        });
+      }
+      rings.push(ring);
+    }
+    const tris = [];
+    for (let i = 0; i < rings.length - 1; i++) {
+      const r0 = rings[i], r1 = rings[i + 1];
+      for (let s = 0; s < sides; s++) {
+        const s2 = (s + 1) % sides;
+        addQuad(tris, r0[s], r0[s2], r1[s2], r1[s], color);
+      }
+    }
+    return tris;
+  }
+
+  let coilTris = [], emWindingTris = [], meterCaseTris = [], supplyTris = [];
+  let emGeom = { R: 0.5, windHalf: 0.8 };
+  let supplyGeom = { cx: 0, termA: { x: 0, y: 0, z: 0 }, termB: { x: 0, y: 0, z: 0 } };
+  // whole-scene framing: everything is shifted so the assembly is centred,
+  // then uniformly scaled so a long stroke still fits. viewFit is settled
+  // per frame, once the canvas's real size is known.
+  const VIEW_V_HALF = 2.8;      // world half-height to keep in frame: supply above, meter below
+  const VIEW_MAX_ZOOM = 2.4;    // how far in the view may push when the run is short
+  let viewShiftX = 0, viewFit = 1, viewExtent = { left: -1, right: 1 };
+
+  function buildMeshes() {
+    // Every axial length is the real one, scaled by the pickup coil's radius,
+    // so sizes and separations on screen are directly comparable. Only the
+    // wire gauge and the number of drawn turns are stylized.
+    const vScale = derived.vScale;
+    coilVisLen = Math.max(0.16, derived.coilLen * vScale);
+    const coilTurnsVis = Math.max(4, Math.min(30, Math.round(coilVisLen / 0.06)));
+    coilTris = buildHelixMesh(
+      VISUAL_COIL_R, coilVisLen, coilTurnsVis, VISUAL_WIRE_R,
+      COIL_SIDES, samplesFor(coilTurnsVis, 150, 8, 26), COLOR_COPPER
+    );
+
+    const R = derived.ap * vScale;
+    const windHalf = (derived.Lp / 2) * vScale;
+    emGeom = { R, windHalf };
+
+    const emTurnsVis = Math.max(6, Math.min(40, Math.round((windHalf * 2) / 0.09)));
+    const emWireR = Math.max(0.012, Math.min(0.045, (windHalf * 2) / (emTurnsVis * 2.4)));
+    emWindingTris = buildHelixMesh(
+      R, windHalf * 2, emTurnsVis, emWireR,
+      6, samplesFor(emTurnsVis, 170, 7, 20), COLOR_COPPER_EM
+    );
+    meterCaseTris = buildClockMesh();
+
+    // framing: the fixed pair of windings bounds the scene
+    const xVis = sepX() * vScale;
+    const right = xVis + windHalf;
+    const left = Math.min(-coilVisLen / 2, CLOCK_CENTER.x - CLOCK_R);
+    viewExtent = { left, right };
+    viewShiftX = -(left + right) / 2;
+
+    // the generator stands over the primary
+    const sCx = xVis;
+    supplyGeom = {
+      cx: sCx,
+      termA: { x: sCx - 0.26, y: SUPPLY_Y0, z: -0.10 },
+      termB: { x: sCx + 0.26, y: SUPPLY_Y0, z: -0.10 },
+      faceZ: -SUPPLY_HALF_D - 0.001,
+      midY: (SUPPLY_Y0 + SUPPLY_Y1) / 2,
+    };
+    supplyTris = buildBoxMesh(
+      sCx - SUPPLY_HALF_W, sCx + SUPPLY_HALF_W, SUPPLY_Y0, SUPPLY_Y1,
+      -SUPPLY_HALF_D, SUPPLY_HALF_D, COLOR_SUPPLY_CASE, COLOR_SUPPLY_FACE
+    );
+  }
+
+  function shade(color, intensity) {
+    const r = Math.max(0, Math.min(255, color[0] * intensity));
+    const g = Math.max(0, Math.min(255, color[1] * intensity));
+    const b = Math.max(0, Math.min(255, color[2] * intensity));
+    return `rgb(${r | 0},${g | 0},${b | 0})`;
+  }
+
+  // ---- orbit camera ----
+  const CAM_DIST = 5.9;
+  // A near side-on default: the travel axis lies across the screen and the
+  // pickup coil is seen close to edge-on, so the gap between the two is
+  // unambiguous. A three-quarter view instead projects the coil's far side
+  // outward and makes a nearby electromagnet look as if it were inside the
+  // ring. Orbit from here for the rounder view.
+  const camera = { yaw: -0.2, pitch: 0.17, interacted: false };
+  let orbitEnabled = false;
+  let dragging = false, lastPX = 0, lastPY = 0;
+
+  function updateCursor() {
+    if (dragging) return;
+    apparatusCanvas.style.cursor = orbitEnabled ? "grab" : "default";
+  }
+
+  apparatusCanvas.style.touchAction = "none";
+  updateCursor();
+
+  apparatusCanvas.addEventListener("pointerdown", (e) => {
+    if (!orbitEnabled) return;
+    lastPX = e.clientX; lastPY = e.clientY;
+    camera.interacted = true;
+    dragging = true;
+    apparatusCanvas.style.cursor = "grabbing";
+    try { apparatusCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  apparatusCanvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastPX, dy = e.clientY - lastPY;
+    lastPX = e.clientX; lastPY = e.clientY;
+    camera.yaw += dx * 0.008;
+    camera.pitch = Math.max(-1.3, Math.min(1.3, camera.pitch - dy * 0.008));
+  });
+
+  function releaseDrag() {
+    dragging = false;
+    updateCursor();
+  }
+  apparatusCanvas.addEventListener("pointerup", releaseDrag);
+  apparatusCanvas.addEventListener("pointercancel", releaseDrag);
+
+  // quadratic bezier through world space, for the slack supply leads
+  function bezierPoints(p0, p1, p2, n) {
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, u = 1 - t;
+      pts.push({
+        x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+        y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y,
+        z: u * u * p0.z + 2 * u * t * p1.z + t * t * p2.z,
+      });
+    }
+    return pts;
+  }
+
+  function renderApparatus(s) {
+    const { w, h, dpr } = fitCanvas(apparatusCanvas);
+    const ctx = apparatusCtx;
+    const sceneH = SCENE_H_CSS * dpr;
+    const cx = w / 2, cy = sceneH / 2;
+
+    const yaw = camera.yaw, pitch = camera.pitch;
+    const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+    const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+    const camDist = CAM_DIST;
+    const f = Math.min(w, sceneH) * 0.66;
+
+    const camX = -camDist * cosP * sinY;
+    const camY = -camDist * sinP;
+    const camZ = -camDist * cosP * cosY;
+
+    // Zoom to fit: work out how much world the canvas can actually show at
+    // this size, then shrink only as far as the longer of the two axes needs.
+    const halfWidthWorld = ((w / 2) * camDist) / f;
+    const halfHeightWorld = ((sceneH / 2) * camDist) / f;
+    const halfSpanX = Math.max((viewExtent.right - viewExtent.left) / 2, 1e-6);
+    viewFit = Math.max(0.12, Math.min(
+      VIEW_MAX_ZOOM,
+      (halfWidthWorld * 0.94) / halfSpanX,
+      (halfHeightWorld * 0.94) / VIEW_V_HALF
+    ));
+
+    // world -> framed world (centre the assembly, then zoom to fit)
+    function framed(px, py, pz) {
+      return { x: (px + viewShiftX) * viewFit, y: py * viewFit, z: pz * viewFit };
+    }
+    function project(px, py, pz) {
+      const p = framed(px, py, pz);
+      const x1 = p.x * cosY - p.z * sinY;
+      const z1 = p.x * sinY + p.z * cosY;
+      const y2 = p.y * cosP - z1 * sinP;
+      const z2 = p.y * sinP + z1 * cosP;
+      const vz = z2 + camDist;
+      return { sx: cx + (x1 / vz) * f, sy: cy - (y2 / vz) * f, vz };
+    }
+
+    const bg = cssVar("--panel") || "#222";
+    const bgRaised = cssVar("--panel-raised") || "#333";
+    const bgCy = h * 0.4;
+    const grad = ctx.createRadialGradient(cx, bgCy * 0.85, h * 0.1, cx, bgCy, h * 0.9);
+    grad.addColorStop(0, bgRaised);
+    grad.addColorStop(1, bg);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const emVisX = s.x * derived.vScale;
+    const lightDir = LIGHT_DIR;
+    const secGlow = Math.min(1, Math.abs(s.i) / (peakITracker * 0.6 + 1e-15));
+    const primGlow = Math.min(1, Math.abs(s.Ip) / (derived.Ipk * 0.85 + 1e-9));
+    const ipSign = s.Ip > 1e-6 ? 1 : (s.Ip < -1e-6 ? -1 : 0);
+
+    const drawList = [];
+    function pushTris(tris, opts) {
+      const dx = opts.dx || 0;
+      const base = opts.base == null ? 0.42 : opts.base;
+      const boost = opts.boost || 0;
+      for (let i = 0; i < tris.length; i++) {
+        const t = tris[i];
+        const c = framed(t.cx + dx, t.cy, t.cz);
+        const facing = t.nx * (camX - c.x) + t.ny * (camY - c.y) + t.nz * (camZ - c.z);
+        if (facing <= 0) continue;
+        const p0 = project(t.p0.x + dx, t.p0.y, t.p0.z);
+        const p1 = project(t.p1.x + dx, t.p1.y, t.p1.z);
+        const p2 = project(t.p2.x + dx, t.p2.y, t.p2.z);
+        const lambert = Math.max(0, t.nx * lightDir.x + t.ny * lightDir.y + t.nz * lightDir.z);
+        drawList.push({
+          p0, p1, p2,
+          depth: (p0.vz + p1.vz + p2.vz) / 3,
+          color: shade(t.color, base + 0.66 * lambert + boost),
+        });
+      }
+    }
+
+    pushTris(coilTris, { base: 0.42, boost: secGlow * 0.55 });
+    pushTris(emWindingTris, { dx: emVisX, base: 0.42, boost: primGlow * 0.5 });
+    pushTris(meterCaseTris, { base: 0.62 });
+    pushTris(supplyTris, { base: 0.58 });
+
+    drawList.sort((a, b) => b.depth - a.depth);
+
+    // axis guide, spanning the whole run
+    const axisA = project(viewExtent.left - 0.2, 0, 0), axisB = project(viewExtent.right + 0.2, 0, 0);
+    ctx.strokeStyle = cssVar("--border-strong") || "#888";
+    ctx.setLineDash([4, 5]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(axisA.sx, axisA.sy);
+    ctx.lineTo(axisB.sx, axisB.sy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (let i = 0; i < drawList.length; i++) {
+      const tri = drawList[i];
+      ctx.beginPath();
+      ctx.moveTo(tri.p0.sx, tri.p0.sy);
+      ctx.lineTo(tri.p1.sx, tri.p1.sy);
+      ctx.lineTo(tri.p2.sx, tri.p2.sy);
+      ctx.closePath();
+      ctx.fillStyle = tri.color;
+      ctx.fill();
+      ctx.strokeStyle = tri.color;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // ---- supply leads: slack cable from the primary winding up to the
+    // generator, drawn in world space so it foreshortens correctly
+    const emTopY = emGeom.R + 0.05;
+    const leads = [
+      { from: { x: emVisX - 0.12, y: emTopY, z: -0.06 }, to: supplyGeom.termA, bow: -0.2 },
+      { from: { x: emVisX + 0.12, y: emTopY, z: 0.06 }, to: supplyGeom.termB, bow: 0.2 },
+    ];
+    ctx.strokeStyle = shade(COLOR_COPPER_EM, 0.62 + primGlow * 0.4);
+    ctx.lineWidth = Math.max(1.3, sceneH * 0.0075);
+    leads.forEach((L) => {
+      const mid = {
+        x: (L.from.x + L.to.x) / 2 + L.bow,
+        y: (L.from.y + L.to.y) / 2 - 0.3,
+        z: (L.from.z + L.to.z) / 2,
+      };
+      const pts = bezierPoints(L.from, mid, L.to, 18).map((p) => project(p.x, p.y, p.z));
+      ctx.beginPath();
+      ctx.moveTo(pts[0].sx, pts[0].sy);
+      for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].sx, pts[k].sy);
+      ctx.stroke();
+    });
+
+    // ---- pickup-coil leads down to the meter
+    const dropA = { x: COIL_TERM_A.x, y: METER_MOUNT_Y, z: COIL_TERM_A.z };
+    const dropB = { x: COIL_TERM_B.x, y: METER_MOUNT_Y, z: COIL_TERM_B.z };
+    const chain = [
+      [COIL_TERM_A, dropA, METER_TERM_A],
+      [COIL_TERM_B, dropB, METER_TERM_B],
+    ];
+    const wireColor = shade(COLOR_COPPER, 0.72);
+    ctx.strokeStyle = wireColor;
+    ctx.lineWidth = Math.max(1.2, sceneH * 0.008);
+    chain.forEach((pts) => {
+      const scr = pts.map((p) => project(p.x, p.y, p.z));
+      ctx.beginPath();
+      ctx.moveTo(scr[0].sx, scr[0].sy);
+      for (let k = 1; k < scr.length; k++) ctx.lineTo(scr[k].sx, scr[k].sy);
+      ctx.stroke();
+    });
+    ctx.fillStyle = wireColor;
+    [METER_TERM_A, METER_TERM_B].forEach((t) => {
+      const p = project(t.x, t.y, t.z);
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, 2.4 * dpr, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // ---- field-direction arrow along the winding's axis, flipping with the
+    // current. With no core to colour, this and the end labels are what carry
+    // the polarity.
+    if (ipSign !== 0) {
+      const arrowHalf = emGeom.windHalf * 1.35;
+      const tail = project(emVisX - ipSign * arrowHalf, 0, 0);
+      const head = project(emVisX + ipSign * arrowHalf, 0, 0);
+      ctx.globalAlpha = 0.3 + 0.45 * primGlow;
+      ctx.strokeStyle = ipSign > 0 ? "#d1554a" : "#3f74c4";
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.lineWidth = Math.max(1.2, sceneH * 0.006);
+      ctx.beginPath();
+      ctx.moveTo(tail.sx, tail.sy);
+      ctx.lineTo(head.sx, head.sy);
+      ctx.stroke();
+      const ang = Math.atan2(head.sy - tail.sy, head.sx - tail.sx);
+      const hs = Math.max(5, sceneH * 0.024);
+      ctx.beginPath();
+      ctx.moveTo(head.sx, head.sy);
+      ctx.lineTo(head.sx - hs * Math.cos(ang - 0.42), head.sy - hs * Math.sin(ang - 0.42));
+      ctx.lineTo(head.sx - hs * Math.cos(ang + 0.42), head.sy - hs * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    // ---- pole labels at the two ends of the winding
+    ctx.font = `600 ${13 * dpr}px ${cssVar("--font-display") || "sans-serif"}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    [[-1, -emGeom.windHalf], [1, emGeom.windHalf]].forEach((pair) => {
+      const pole = pair[0], px = pair[1];
+      const p = project(emVisX + px * 1.18, emGeom.R + 0.26, 0);
+      let label = "—", col = "rgba(150,150,154,0.9)";
+      if (ipSign !== 0) {
+        const north = pole * ipSign > 0;
+        label = north ? "N" : "S";
+        col = north ? "#d1554a" : "#3f74c4";
+      }
+      ctx.fillStyle = col;
+      ctx.fillText(label, p.sx, p.sy);
+    });
+
+    // ---- the fixed gap, called out between the two facing ends. The
+    // dimension sits on its own line clear below the windings rather than on
+    // the axis, so it never draws through the coil it is measuring from.
+    const GAP_LINE_Y = -1.3;
+    const gA = project(coilVisLen / 2, GAP_LINE_Y, 0);
+    const gB = project(emVisX - emGeom.windHalf, GAP_LINE_Y, 0);
+    if (gB.sx - gA.sx > 14 * dpr) {
+      const tickA0 = project(coilVisLen / 2, GAP_LINE_Y + 0.09, 0);
+      const tickA1 = project(coilVisLen / 2, GAP_LINE_Y - 0.09, 0);
+      const tickB0 = project(emVisX - emGeom.windHalf, GAP_LINE_Y + 0.09, 0);
+      const tickB1 = project(emVisX - emGeom.windHalf, GAP_LINE_Y - 0.09, 0);
+      ctx.strokeStyle = cssVar("--accent") || "#c9793f";
+      ctx.globalAlpha = 0.8;
+      ctx.lineWidth = 1.2 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(tickA0.sx, tickA0.sy); ctx.lineTo(tickA1.sx, tickA1.sy);
+      ctx.moveTo(tickB0.sx, tickB0.sy); ctx.lineTo(tickB1.sx, tickB1.sy);
+      ctx.moveTo(gA.sx, gA.sy); ctx.lineTo(gB.sx, gB.sy);
+      ctx.stroke();
+      ctx.fillStyle = cssVar("--accent") || "#c9793f";
+      ctx.font = `${10 * dpr}px ${cssVar("--font-mono") || "monospace"}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(
+        `gap ${(xToGap(s.x) * 1000).toFixed(1)} mm`,
+        (gA.sx + gB.sx) / 2, (gA.sy + gB.sy) / 2 - 5 * dpr
+      );
+      ctx.globalAlpha = 1;
+    }
+    ctx.textBaseline = "alphabetic";
+
+    // ---- generator front panel: what it is making, a small rolling display
+    // of the waveform itself, and the live output current
+    const labelTop = project(supplyGeom.cx, supplyGeom.midY + 0.22, supplyGeom.faceZ);
+    const labelBot = project(supplyGeom.cx, supplyGeom.midY - 0.20, supplyGeom.faceZ);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(35,32,28,0.62)";
+    ctx.font = `600 ${8.5 * dpr}px ${cssVar("--font-display") || "sans-serif"}`;
+    ctx.fillText(
+      `${WAVE_NAMES[state.wave].toUpperCase()} · ${state.freq.toFixed(1)} Hz`,
+      labelTop.sx, labelTop.sy
+    );
+
+    // the little screen: two periods of the drive scrolling right to left,
+    // sampled from the same source() the physics runs on
+    const dispCx = supplyGeom.cx, dispCy = supplyGeom.midY + 0.035;
+    const dispZ = supplyGeom.faceZ - 0.004;
+    const cA = project(dispCx - PANEL_DISP_W / 2, dispCy + PANEL_DISP_H / 2, dispZ);
+    const cB = project(dispCx + PANEL_DISP_W / 2, dispCy + PANEL_DISP_H / 2, dispZ);
+    const cC = project(dispCx + PANEL_DISP_W / 2, dispCy - PANEL_DISP_H / 2, dispZ);
+    const cD = project(dispCx - PANEL_DISP_W / 2, dispCy - PANEL_DISP_H / 2, dispZ);
+    ctx.beginPath();
+    ctx.moveTo(cA.sx, cA.sy);
+    ctx.lineTo(cB.sx, cB.sy);
+    ctx.lineTo(cC.sx, cC.sy);
+    ctx.lineTo(cD.sx, cD.sy);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(18,26,22,0.92)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(35,32,28,0.45)";
+    ctx.lineWidth = 1 * dpr;
+    ctx.stroke();
+
+    const dispNorm = derived.Ipk > 1e-9 ? derived.Ipk : 1;
+    const dispSpan = 2 / state.freq;
+    const dispSteps = 120;
+    ctx.beginPath();
+    for (let k = 0; k <= dispSteps; k++) {
+      const frac = k / dispSteps;
+      const tt = s.t - dispSpan * (1 - frac);
+      const vNorm = Math.max(-1, Math.min(1, source(tt).I / dispNorm));
+      const p = project(
+        dispCx - PANEL_DISP_W / 2 + frac * PANEL_DISP_W,
+        dispCy + vNorm * (PANEL_DISP_H / 2) * 0.82,
+        dispZ
+      );
+      if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.strokeStyle = cssVar("--trace-p") || "#4f86d6";
+    ctx.lineWidth = Math.max(1.1, sceneH * 0.004);
+    ctx.stroke();
+
+    ctx.fillStyle = ipSign === 0 ? "rgba(60,56,50,0.75)" : (ipSign > 0 ? "#a4342c" : "#2c5493");
+    ctx.font = `${11 * dpr}px ${cssVar("--font-mono") || "monospace"}`;
+    ctx.fillText(`${s.Ip >= 0 ? "+" : "−"}${Math.abs(s.Ip).toFixed(2)} A`, labelBot.sx, labelBot.sy);
+
+    // ---- meter dial detail
+    const zFace = CLOCK_FACE_Z - 0.012;
+    const dialR = CLOCK_FACE_R;
+    const pivotWorld = { x: CLOCK_CENTER.x, y: CLOCK_CENTER.y - dialR * 0.5, z: zFace };
+    const maxDeg = 52;
+    ctx.strokeStyle = "rgba(35,28,16,0.6)";
+    ctx.lineWidth = 1.1 * dpr;
+    for (let k = -4; k <= 4; k++) {
+      const rad = ((k / 4) * maxDeg * Math.PI) / 180;
+      const ddx = Math.sin(rad), ddy = Math.cos(rad);
+      const inner = project(pivotWorld.x + ddx * dialR * 0.62, pivotWorld.y + ddy * dialR * 0.62, zFace);
+      const outer = project(pivotWorld.x + ddx * dialR * 0.9, pivotWorld.y + ddy * dialR * 0.9, zFace);
+      ctx.beginPath();
+      ctx.moveTo(inner.sx, inner.sy);
+      ctx.lineTo(outer.sx, outer.sy);
+      ctx.stroke();
+    }
+    const iNorm = Math.max(-1, Math.min(1, s.i / (peakITracker * 0.75 + 1e-15)));
+    const needleRad = ((iNorm * maxDeg) * Math.PI) / 180;
+    const ndx = Math.sin(needleRad), ndy = Math.cos(needleRad);
+    const pivotScr = project(pivotWorld.x, pivotWorld.y, zFace);
+    const tipScr = project(pivotWorld.x + ndx * dialR * 0.82, pivotWorld.y + ndy * dialR * 0.82, zFace);
+    ctx.strokeStyle = "#a4342c";
+    ctx.lineWidth = 2 * dpr;
+    ctx.beginPath();
+    ctx.moveTo(pivotScr.sx, pivotScr.sy);
+    ctx.lineTo(tipScr.sx, tipScr.sy);
+    ctx.stroke();
+    ctx.fillStyle = "#2a2420";
+    ctx.beginPath();
+    ctx.arc(pivotScr.sx, pivotScr.sy, 2.1 * dpr, 0, Math.PI * 2);
+    ctx.fill();
+    const labelScr = project(CLOCK_CENTER.x, CLOCK_CENTER.y - dialR * 0.66, zFace);
+    ctx.fillStyle = "rgba(35,28,16,0.72)";
+    ctx.font = `600 ${9.5 * dpr}px ${cssVar("--font-display") || "sans-serif"}`;
+    ctx.fillText("V", labelScr.sx, labelScr.sy);
+    ctx.lineCap = "butt";
+    ctx.lineJoin = "miter";
+
+    // ---- captions
+    const muted = cssVar("--text-muted") || "#888";
+    ctx.fillStyle = muted;
+    ctx.textAlign = "center";
+    const captionFull = `primary ${derived.Np} turns · pickup ${derived.N} turns · both air-cored, both clamped`;
+    const captionShort = `${derived.Np} : ${derived.N} turns · air-cored · clamped`;
+    // shrink to fit, then fall back to the short form rather than run off the
+    // edges of a narrow canvas
+    let caption = captionFull, capPx = 11;
+    for (;;) {
+      ctx.font = `${capPx * dpr}px ${cssVar("--font-mono") || "monospace"}`;
+      if (ctx.measureText(caption).width <= w - 16 * dpr) break;
+      if (capPx > 8) { capPx -= 0.5; continue; }
+      if (caption === captionFull) { caption = captionShort; capPx = 11; continue; }
+      break;
+    }
+    ctx.fillText(caption, cx, sceneH - 8 * dpr);
+
+    if (orbitEnabled && !camera.interacted) {
+      ctx.font = `${12.5 * dpr}px ${cssVar("--font-mono") || "monospace"}`;
+      ctx.globalAlpha = 0.7;
+      ctx.fillStyle = muted;
+      ctx.fillText("drag to orbit", w / 2, 22 * dpr);
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function renderScope(ctx, canvas, buffer, colorVar, unit) {
+    const { w, h } = fitCanvas(canvas);
+    ctx.clearRect(0, 0, w, h);
+    const gridColor = cssVar("--scope-grid") || "rgba(255,255,255,0.1)";
+    const midColor = cssVar("--scope-grid-mid") || "rgba(255,255,255,0.2)";
+    const traceColor = cssVar(`--${colorVar}`) || "#4ee08a";
+
+    const cols = 10, rows = 6;
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    for (let c = 1; c < cols; c++) {
+      const gx = Math.round((c / cols) * w) + 0.5;
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+    for (let r = 1; r < rows; r++) {
+      const gy = Math.round((r / rows) * h) + 0.5;
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+    }
+    ctx.strokeStyle = midColor;
+    ctx.beginPath(); ctx.moveTo(0, h / 2 + 0.5); ctx.lineTo(w, h / 2 + 0.5); ctx.stroke();
+
+    if (buffer.length < 2) return;
+    const winS = windowSeconds();
+    const tNow = buffer[buffer.length - 1][0];
+    const tMin = tNow - winS;
+
+    // Scale from the peak actually visible in this window, not a decaying
+    // global tracker, so already-drawn peaks don't rescale as they scroll.
+    let windowMax = 1e-12;
+    for (let i = buffer.length - 1; i >= 0; i--) {
+      if (buffer[i][0] < tMin) break;
+      const av = Math.abs(buffer[i][1]);
+      if (av > windowMax) windowMax = av;
+    }
+    const scale = windowMax * 1.25;
+
+    ctx.beginPath();
+    ctx.lineWidth = Math.max(1.4, h * 0.014);
+    ctx.strokeStyle = traceColor;
+    ctx.shadowColor = traceColor;
+    ctx.shadowBlur = 6;
+    let started = false;
+    for (let i = 0; i < buffer.length; i++) {
+      const t = buffer[i][0], val = buffer[i][1];
+      if (t < tMin) continue;
+      const px = ((t - tMin) / winS) * w;
+      const py = h / 2 - (val / scale) * (h / 2) * 0.92;
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = cssVar("--text-muted") || "#888";
+    ctx.font = `${Math.max(9, h * 0.09)}px ${cssVar("--font-mono") || "monospace"}`;
+    ctx.textAlign = "left";
+    ctx.fillText(`${fmt(scale / 3, unit + "/div")}`, 6, h - 6);
+    ctx.textAlign = "right";
+    ctx.fillText(`${fmt(winS / cols, "s/div")}`, w - 6, h - 6);
+    ctx.textAlign = "left";
+  }
+
+  // ---- wiring ----
+  function bindRange(id, key, decimals, unit) {
+    const input = el(id);
+    const label = el("val" + id.charAt(0).toUpperCase() + id.slice(1));
+    function apply() {
+      const raw = parseFloat(input.value);
+      state[key] = raw;
+      if (label) label.textContent = `${raw.toFixed(decimals)}${unit ? " " + unit : ""}`;
+      recompute();
+    }
+    input.addEventListener("input", apply);
+    apply();
+  }
+
+  bindRange("emDia", "emDia", 0, "mm");
+  bindRange("emLen", "emLen", 0, "mm");
+  bindRange("emTurns", "emTurns", 0, "");
+  bindRange("amp", "amp", 1, "A");
+  bindRange("freq", "freq", 1, "Hz");
+  bindRange("offset", "offset", 1, "A");
+  bindRange("duty", "duty", 0, "%");
+  bindRange("edge", "edge", 2, "ms");
+  bindRange("coilDia", "coilDia", 0, "mm");
+  bindRange("turns", "turns", 0, "");
+  bindRange("wireDia", "wireDia", 2, "mm");
+  bindRange("gap", "gap", 0, "mm");
+
+  // duty and edge time only mean anything for the square wave
+  function syncWave() {
+    const sq = state.wave === "square";
+    ["duty", "edge"].forEach((id) => {
+      el(id + "Field").classList.toggle("disabled", !sq);
+      el(id).disabled = !sq;
+    });
+  }
+  document.querySelectorAll('input[name="wave"]').forEach((r) => {
+    r.addEventListener("change", (e) => {
+      state.wave = e.target.value;
+      syncWave();
+      recompute();
+    });
+  });
+  syncWave();
+
+  document.querySelectorAll('input[name="load"]').forEach((r) => {
+    r.addEventListener("change", (e) => {
+      state.load = e.target.value;
+      el("loadNote").textContent = LOAD_NOTES[state.load];
+      recompute();
+    });
+  });
+
+  el("btnPlay").addEventListener("click", () => {
+    state.running = !state.running;
+    el("btnPlay").textContent = state.running ? "Pause" : "Run";
+    lastTs = null;
+  });
+  el("btnReset").addEventListener("click", () => {
+    simTime = 0; current = 0; accumulator = 0;
+    vBuffer = []; iBuffer = []; pBuffer = [];
+    holdV = 0; holdI = 0; holdP = 0; sampleCount = 0;
+    peakEmfTracker = 1e-9; peakVTracker = 1e-9; peakITracker = 1e-12;
+  });
+  el("btnRotate").addEventListener("click", () => {
+    orbitEnabled = !orbitEnabled;
+    el("btnRotate").classList.toggle("active", orbitEnabled);
+    el("btnRotate").textContent = orbitEnabled ? "Stop Rotating" : "Rotate View";
+    updateCursor();
+  });
+
+  recompute();
+  lastSample.x = sepX();
+  lastSample.M = derived.M;
+  requestAnimationFrame(tick);
+})();
+</script>
